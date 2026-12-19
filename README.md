@@ -32,8 +32,9 @@ The archive preserves the relative paths the scripts use to find earlier stages.
 ## What remains to reproduce the full pipeline
 
 - The root requirements file pins MuJoCo for Stage 1. Later modules also use Pillow, NumPy and PyTorch. Review the Windows launchers for interpreter and environment assumptions before use.
-- Retrieve the Franka assets using the Stage 2 downloader. Restore `grasp_task_v7.py` in the Stage 3 scripts directory for the controller-dependent experiments.
+- Retrieve the Franka assets using the Stage 2 downloader. The separately recovered [Stage 3 controller](grasp_task_v7.py) passed Python compilation. After extraction, copy it into `sim/Stage2_Franka/Stage3_Grasp/scripts/` alongside the original scoring module `metrics.py`. That module is still missing. The controller has not been run.
 - Train or restore the Stage 4C CNN and Stage 4E risk model. Frozen weights and experiment outputs are absent.
 - Stage 5D expects `CLEAR_ACTION_STAGE5B_DIR` to point to a compatible Stage 5B folder with local patches. Check its preflight before attempting a replay.
 
 This snapshot contains simulation code only. It excludes interview material, presentation assets, machine-specific notes and bytecode caches.
+
