@@ -5,7 +5,7 @@ import ast
 import hashlib
 
 archive = Path(__file__).with_name("simulation.zip")
-if hashlib.sha256(archive.read_bytes()).hexdigest() != "e77583bf2b863bb751198bcd80c9fa3470140949cd8d3c678c3cab76e68bf78a":
+if hashlib.sha256(archive.read_bytes()).hexdigest() != "b7e3229cb9cbd7fa472a2065914b05d935973d3e25494cda0482abef25bc468e":
     raise SystemExit("Archive differs from the reviewed recovery snapshot")
 with ZipFile(archive) as z:
     files = z.namelist()

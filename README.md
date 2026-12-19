@@ -11,9 +11,10 @@ python verify_archive.py
 python -m zipfile -e simulation.zip sim
 cd sim
 python -m unittest discover -s tests
+python -m unittest discover -s Stage2_Franka/Stage3_Grasp/tests
 ```
 
-The recovery check verified 63 files and parsed 28 Python sources. All six Stage 1 policy tests passed. These checks cover archive integrity, syntax and baseline decisions. Camera rendering, model training and grasp execution remain unverified.
+The recovery check verified 66 files and parsed 31 Python sources. All six Stage 1 policy tests and seven Stage 3 scoring tests passed. These checks cover archive integrity, syntax, baseline decisions and grasp scoring. Camera rendering, model training and grasp execution remain unverified.
 
 ## Experiment map
 
@@ -32,7 +33,7 @@ The archive preserves the relative paths the scripts use to find earlier stages.
 ## What remains to reproduce the full pipeline
 
 - The root requirements file pins MuJoCo for Stage 1. Later modules also use Pillow, NumPy and PyTorch. Review the Windows launchers for interpreter and environment assumptions before use.
-- Retrieve the Franka assets using the Stage 2 downloader. The separately recovered [Stage 3 controller](grasp_task_v7.py) passed Python compilation. After extraction, copy it into `sim/Stage2_Franka/Stage3_Grasp/scripts/` alongside the original scoring module `metrics.py`. That module is still missing. The controller has not been run.
+- Retrieve the Franka assets using the Stage 2 downloader. The archive now includes the [v7 controller](grasp_task_v7.py) and [scoring module](metrics.py) together under `Stage2_Franka/Stage3_Grasp/scripts`. The controller call matches the scoring function signature. The tests use synthetic observations and do not run the robot simulation.
 - Train or restore the Stage 4C CNN and Stage 4E risk model. Frozen weights and experiment outputs are absent.
 - Stage 5D expects `CLEAR_ACTION_STAGE5B_DIR` to point to a compatible Stage 5B folder with local patches. Check its preflight before attempting a replay.
 
